@@ -271,6 +271,76 @@ const CARDS = [
   },
 
   {
+    name:   "Rise Of Baihu",
+    type:   "[Gameplay Programmer]",
+    stars:  6,
+    desc: {
+      fr: "Jeu développé en tant que projet étudiant de l'année 2025/2026.",
+      en: "Game made during the 2025/2026 year as a student project."
+    },
+    img:    "assets/ROB1.png",
+    video:  "",
+    github: "https://store.steampowered.com/app/4126400/Rise_Of_Baihu/",
+    tech:   ["unreal","blueprint", "cpp"],
+    atk:    "3500",
+    def:    "3500",
+    details: {
+      fr: `
+        <p>Réalisé durant l'année 2025/2026, ce projet avait pour objectif de développer un jeu en monde ouvert inspiré de la mythologie et de l'univers chinois de Baihu.</p>
+        <h3>🎯 Ce que j'ai développé</h3>
+        <ul>
+  <li>Intégration de Steam et développement d'un système de succès (Achievements)</li>
+  <li>Participation à la mise en place du World Partition pour la gestion du monde ouvert</li>
+  <li>Développement de différents mini-jeux et activités (collecte d'artefacts, courses contre la montre, interactions avec des bambous, chasses, etc.)</li>
+  <li>Création d'un système de Nodes modulaires permettant de déclencher facilement différentes actions et événements de gameplay</li>
+  <li>Développement de mécaniques de gameplay réutilisables afin de faciliter leur intégration dans le monde ouvert</li>
+  <li>Optimisation et amélioration du code pour garantir une expérience de jeu fluide</li>
+</ul>
+        <h3>📸 Images</h3>
+        <img src="assets/ROB1.png" alt="Images"/>
+	<img src="assets/ROB2.png" alt="Images"/>
+	<img src="assets/ROB3.png" alt="Images"/>
+	<img src="assets/ROB4.png" alt="Images"/>
+        <h3>🔧 Difficultés rencontrées</h3>
+<ul>
+  <li>Découverte et prise en main du développement d'un jeu en monde ouvert avec Unreal Engine</li>
+  <li>Compréhension et gestion du World Partition, notamment le chargement et le déchargement dynamique des différentes zones</li>
+  <li>Gestion des ressources et des éléments présents dans le monde afin d'éviter les problèmes de performances</li>
+  <li>Intégration de Steam et gestion des succès, notamment leur déclenchement et leur validation</li>
+  <li>Conception d'un système de Nodes suffisamment flexible et réutilisable pour répondre aux différents besoins du projet</li>
+  <li>Optimisation des systèmes gameplay afin de limiter les ralentissements dans un environnement ouvert</li>
+</ul>
+      `,
+      en: `
+        <p>Developed during the 2025/2026 academic year, this project aimed to create an open-world game inspired by Chinese mythology and the world of Baihu.</p>
+        <h3>🎯 What I developed</h3>
+        <ul>
+  <li>Integration of Steam and development of a Steam Achievements system</li>
+  <li>Contribution to the implementation of World Partition for open-world management</li>
+  <li>Development of various mini-games and activities (artifact collection, time trials, bamboo interactions, hunting, etc.)</li>
+  <li>Creation of a modular Node system allowing different gameplay actions and events to be triggered easily</li>
+  <li>Development of reusable gameplay mechanics to simplify their integration into the open world</li>
+  <li>Code optimization and improvements to ensure smooth gameplay</li>
+</ul>
+        <h3>📸 Images</h3>
+        <img src="assets/ROB1.png" alt="Images"/>
+	<img src="assets/ROB2.png" alt="Images"/>
+	<img src="assets/ROB3.png" alt="Images"/>
+	<img src="assets/ROB4.png" alt="Images"/>
+        <h3>🔧 Challenges faced</h3>
+<ul>
+  <li>Learning and adapting to open-world game development using Unreal Engine</li>
+  <li>Understanding and managing World Partition, particularly dynamic loading and unloading of world areas</li>
+  <li>Managing resources and world elements to prevent performance issues</li>
+  <li>Integrating Steam and managing achievements, including their triggering and validation</li>
+  <li>Designing a flexible and reusable Node system to meet the different requirements of the project</li>
+  <li>Optimizing gameplay systems to minimize performance drops in an open-world environment</li>
+</ul>
+      `
+    }
+  },
+
+  {
     name:   "Granny Racing",
     type:   "[Gameplay Programmer]",
     stars:  6,
