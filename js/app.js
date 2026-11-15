@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════════════
-   app.js — Logique principale
-   Dépend de : cards.js (CARDS, UI, TECH), lang.js (lang), canvas.js (introActive)
-═══════════════════════════════════════════════════════════ */
-
 let sel        = null;   // index carte sélectionnée
 let activeTags = new Set(); // tags actifs pour le filtre
 
@@ -120,7 +115,7 @@ function enterDuel() {
 }
 
 /* ─── Grille ─── */
-function renderGrid() {
+function renderGrid(animate = true) {
   const g       = document.getElementById('grid');
   const visible = filteredCards();
   g.innerHTML   = '';
@@ -128,7 +123,7 @@ function renderGrid() {
   CARDS.forEach((c, i) => {
     if (!visible.includes(i)) return;
     const el     = document.createElement('div');
-    el.className = 'mc' + (sel === i ? ' sel' : sel !== null ? ' dim' : '');
+    el.className = 'mc' + (sel === i ? ' sel' : sel !== null ? ' dim' : '') + (animate ? '' : ' still');
     el.style.animationDelay = (visible.indexOf(i) * .06) + 's';
 
     const img  = c.img || blankArt();
@@ -158,11 +153,11 @@ function pick(i) {
   closePrevVid();
 
   if (isMobile()) {
-    renderGrid(); // met la carte en sel (glow)
+    renderGrid(false); // met la carte en sel (glow), sans rejouer l'animation
     openMobileCard(CARDS[i]);
   } else {
     showDetail(CARDS[i]);
-    renderGrid();
+    renderGrid(false);
   }
 }
 
@@ -216,7 +211,7 @@ function showDetail(c) {
           <div class="cf-lr">${escHtml(desc)}</div>
           <div class="cf-bot">
             <div class="cf-tech">${techHtml(c.tech)}</div>
-            <span style="white-space:nowrap;font-size:.95rem">ATK/${escHtml(c.atk||'—')} DEF/${escHtml(c.def||'—')}</span>
+            <span class="cf-stats">ATK/${escHtml(c.atk||'—')} DEF/${escHtml(c.def||'—')}</span>
           </div>
         </div>
       </div>
@@ -281,6 +276,9 @@ function tilt(e, card) {
   const y = (e.clientY - r.top)  / r.height - .5;
   card.style.transform = `perspective(600px) rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.03)`;
   card.style.boxShadow = `${-x*18}px ${-y*18}px 40px #c9922a55, 0 0 60px #c9922a33`;
+  // Position du reflet (utilisée par .dcard::after dans le CSS)
+  card.style.setProperty('--mx', ((x + .5) * 100) + '%');
+  card.style.setProperty('--my', ((y + .5) * 100) + '%');
 }
 
 /* ─── Modale ─── */
@@ -344,7 +342,7 @@ function openMobileCard(c) {
           <div class="cf-lr">${escHtml(desc)}</div>
           <div class="cf-bot">
             <div class="cf-tech">${techHtml(c.tech)}</div>
-            <span style="white-space:nowrap;font-size:.95rem">ATK/${escHtml(c.atk||'—')} DEF/${escHtml(c.def||'—')}</span>
+            <span class="cf-stats">ATK/${escHtml(c.atk||'—')} DEF/${escHtml(c.def||'—')}</span>
           </div>
         </div>
       </div>
@@ -397,7 +395,7 @@ function closeMobileCard() {
   if (v) { v.pause(); v.currentTime = 0; }
   ov.classList.remove('open');
   sel = null;
-  renderGrid();
+  renderGrid(false);
 }
 
 /* ─── Init ─── */
