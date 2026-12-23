@@ -1,6 +1,77 @@
 const CARDS = [
 
   {
+  name: "Calame",
+  frame: "number",
+  type: "[Gameplay Programmer]",
+  stars: 10,
+  desc: {
+    fr: "J’ai contribué au développement de ce RPG tactique au tour par tour lors de mon stage chez Nextale Games.",
+    en: "I worked on this turn-based tactical RPG during my gameplay programming internship at Nextale Games."
+  },
+  img:    "assets/Calame1.png",
+  video:  "",
+  github: "https://store.steampowered.com/app/3299450/Calame/",
+  tech:   ["unreal", "blueprint", "cpp"],
+  atk:    "7000",
+  def:    "7000",
+  details: {
+    fr: `
+      <p>Dans Calame, le joueur mène Kenmare et les Panthères contre le Roi de Lumière. En plein combat, il peut utiliser la Légende pour modifier le terrain et retourner une situation à son avantage.</p>
+
+      <p>J’ai rejoint Nextale Games en tant que stagiaire en gameplay programmer pour acquérir de l’expérience sur un jeu déjà bien avancé. Ma mission principale consistait à reproduire et à corriger les problèmes rencontrés en jeu.</p>
+
+      <h3>🎯 Mes contributions</h3>
+      <ul>
+        <li>Reproduction des crashs , identification de leurs causes et correction des bugs associés.</li>
+        <li>Diagnostic et correction de problèmes liés au contrôleur du joueur et aux éléments de gameplay (GPE).</li>
+        <li>Mise à jour des interfaces utilisateur et vérification de leur comportement en jeu.</li>
+      </ul>
+
+      <h3>📸 Images</h3>
+      <img src="assets/Calame1.png" alt="Calame – Capture 1"/>
+      <img src="assets/Calame2.png" alt="Calame – Capture 2"/>
+      <img src="assets/Calame3.png" alt="Calame – Capture 3"/>
+      <img src="assets/Calame4.png" alt="Calame – Capture 4"/>
+      <img src="assets/Calame5.png" alt="Calame – Capture 5"/>
+
+      <h3>🔧 Difficultés rencontrées</h3>
+      <ul>
+        <li>Comprendre l’architecture d’un projet déjà bien avancé et m’adapter aux conventions de l’équipe.</li>
+        <li>Identifier les interactions entre les systèmes avant de modifier du code existant.</li>
+        <li>Retester le scénario d’origine puis les fonctionnalités liées à chaque correction pour détecter d’éventuelles régressions.</li>
+      </ul>
+    `,
+    en: `
+      <p>In Calame, players lead Kenmare and the Panthers against the King of Light. During combat, they can use Legend to reshape the terrain and turn a losing battle around.</p>
+
+      <p>I joined Nextale Games as a gameplay programming intern to gain hands-on experience on a game already well into development. My main responsibility was to reproduce and fix issues that occurred during gameplay.</p>
+
+      <h3>🎯 My contributions</h3>
+      <ul>
+        <li>Reproduced crashes, traced their root causes and fixed the underlying bugs.</li>
+        <li>Investigated and fixed issues with the player controller and gameplay elements.</li>
+        <li>Updated user interfaces and verified their behavior in game.</li>
+      </ul>
+
+      <h3>📸 Screenshots</h3>
+      <img src="assets/Calame1.png" alt="Calame – Screenshot 1"/>
+      <img src="assets/Calame2.png" alt="Calame – Screenshot 2"/>
+      <img src="assets/Calame3.png" alt="Calame – Screenshot 3"/>
+      <img src="assets/Calame4.png" alt="Calame – Screenshot 4"/>
+      <img src="assets/Calame5.png" alt="Calame – Screenshot 5"/>
+
+      <h3>🔧 Challenges I faced</h3>
+      <ul>
+        <li>Learning the architecture of an established project and adapting to the team’s coding conventions.</li>
+        <li>Understanding how systems interacted before making changes to existing code.</li>
+        <li>Retesting the original scenario and related features after each fix to catch regressions.</li>
+      </ul>
+    `
+  }
+},
+
+  {
     name:   "Sun's Arrival 2",
     type:   "[Gameplay Programmer]",
     stars:  9,

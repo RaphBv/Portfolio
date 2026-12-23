@@ -45,11 +45,8 @@ function blankArt() {
 
 function techHtml(list) {
   if (!list?.length) return '';
-  return list.map(k => {
-    const t = TECH[k];
-    if (!t) return `<div class="tbadge">${escHtml(k)}</div>`;
-    return `<div class="tbadge" title="${t.l}" style="color:${t.c}">${t.s}<span>${t.l}</span></div>`;
-  }).join('');
+  return list.map(k => escHtml(TECH[k]?.l || k)).join(' · ');
+
 }
 
 /* ─── Tags : liste unique de tous les tags du deck ─── */
@@ -131,11 +128,13 @@ function renderGrid(animate = true) {
     const desc = getDesc(c);
 
     el.innerHTML = `
-      <div class="mc-inner${c.img ? ' has-img' : ''}">
-        <div class="mc-hdr"><div class="mc-nm">${name}</div></div>
+      <div data-frame="${c.frame === 'number' ? 'number' : 'standard'}" data-engine="${edition(c)}" class="mc-inner${c.img ? ' has-img' : ''}">
+        <div class="mc-hdr"><div class="mc-nm" style="font-size:${Math.min(7, 126/c.name.length)}cqw">${name}</div><b class="seal">${edition(c)}</b></div>
         <div class="mc-st">${'★'.repeat(c.stars).split('').map(() => `<span class="mc-s">★</span>`).join('')}</div>
         <div class="mc-img"><img src="${img}" alt="${name}" loading="lazy"/></div>
+        <div class="mc-role" style="font-size:${Math.min(4.9, 144/c.type.length)}cqw">${escHtml(c.type)}</div>
         <div class="mc-lr">${escHtml(desc.substring(0,120))}${desc.length > 120 ? '…' : ''}</div>
+        <div class="mc-power">ATK/${escHtml(c.atk||'—')} &nbsp; DEF/${escHtml(c.def||'—')}</div>
       </div>`;
 
     el.addEventListener('click', () => pick(i));
@@ -143,7 +142,7 @@ function renderGrid(animate = true) {
   });
 
   document.getElementById('cnt').textContent =
-    visible.length + ' / ' + CARDS.length + ' card' + (CARDS.length !== 1 ? 's' : '');
+    visible.length + ' / ' + CARDS.length + (lang === 'fr' ? ' carte' : ' card') + (CARDS.length !== 1 ? 's' : '');
 }
 
 /* ─── Sélection ─── */
@@ -196,18 +195,18 @@ function showDetail(c) {
 
   d.innerHTML = `
     <div class="dcard" id="dcr">
-      <div class="cframe${c.img ? ' has-img' : ''}">
+      <div data-frame="${c.frame === 'number' ? 'number' : 'standard'}" data-engine="${edition(c)}" class="cframe${c.img ? ' has-img' : ''}">
         <div class="cface">
           <div class="cf-hdr">
-            <div class="cf-nm">${name}</div>
-            <div class="cf-st">${stars}</div>
-          </div>
+            <div class="cf-nm" style="font-size:${Math.min(7, 126/c.name.length)}cqw">${name}</div>
+            <b class="seal">${edition(c)}</b></div>
+          <div class="cf-st">${stars}</div>
           <div class="cf-art${hasVid ? ' play' : ''}" id="cfart">
             <img src="${img}" alt="${name}"/>
             ${vidHtml}
             ${hasVid ? '<div class="vid-overlay" id="vid-overlay"></div><div class="vid-pause-icon" id="vid-pause-icon">&#9646;&#9646;</div><button class="vid-fs-btn" id="vid-fs-btn" title="Plein écran">&#x26F6;</button>' : ''}
           </div>
-          <div class="cf-tp">${escHtml(c.type)}</div>
+          <div class="cf-tp" style="font-size:${Math.min(4.9, 144/c.type.length)}cqw">${escHtml(c.type)}</div>
           <div class="cf-lr">${escHtml(desc)}</div>
           <div class="cf-bot">
             <div class="cf-tech">${techHtml(c.tech)}</div>
@@ -288,6 +287,7 @@ function openDet(cardIndex) {
   document.getElementById('det-title').textContent = '⟁ ' + c.name;
   document.getElementById('det-content').innerHTML = getDet(c) || `<p>${UI[lang].noDetail}</p>`;
   ov.style.display = 'flex';
+  document.getElementById('det-content').scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
 }
 
@@ -327,18 +327,18 @@ function openMobileCard(c) {
 
   inner.innerHTML = `
     <div class="dcard" id="mob-dcr">
-      <div class="cframe${c.img ? ' has-img' : ''}">
+      <div data-frame="${c.frame === 'number' ? 'number' : 'standard'}" data-engine="${edition(c)}" class="cframe${c.img ? ' has-img' : ''}">
         <div class="cface">
           <div class="cf-hdr">
-            <div class="cf-nm">${name}</div>
-            <div class="cf-st">${stars}</div>
-          </div>
+            <div class="cf-nm" style="font-size:${Math.min(7, 126/c.name.length)}cqw">${name}</div>
+            <b class="seal">${edition(c)}</b></div>
+          <div class="cf-st">${stars}</div>
           <div class="cf-art${hasVid ? ' play' : ''}" id="mob-cfart">
             <img src="${img}" alt="${name}"/>
             ${vidHtml}
             ${hasVid ? '<div class="vid-overlay" id="mob-vid-overlay"></div><div class="vid-pause-icon" id="mob-vid-pause">&#9646;&#9646;</div><button class="vid-fs-btn" id="mob-vid-fs" title="Plein écran">&#x26F6;</button>' : ''}
           </div>
-          <div class="cf-tp">${escHtml(c.type)}</div>
+          <div class="cf-tp" style="font-size:${Math.min(4.9, 144/c.type.length)}cqw">${escHtml(c.type)}</div>
           <div class="cf-lr">${escHtml(desc)}</div>
           <div class="cf-bot">
             <div class="cf-tech">${techHtml(c.tech)}</div>
@@ -400,3 +400,9 @@ function closeMobileCard() {
 
 /* ─── Init ─── */
 showPh();
+
+function edition(c) {
+  const keys = c.tech || [];
+  const engine = ['unreal','unity','python','cpp'].find(k => keys.includes(k));
+  return {unreal:'UE', unity:'U', python:'Py', cpp:'C++'}[engine] || 'RB';
+}
